@@ -1,0 +1,3 @@
+$src = Join-Path (npm root -g) 'singularity-flow\templates\skill-library\demo-code-acceptance-check\SKILL.md'
+New-Item -ItemType Directory -Force 'singularity\skill-library\demo-code-acceptance-check' | Out-Null
+Copy-Item $src 'singularity\skill-library\demo-code-acceptance-check\SKILL.md'
