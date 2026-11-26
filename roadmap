@@ -1,0 +1,186 @@
+SFlow Roadmap: Next Two Quarters
+Nov 26, 2026 · @Ashok
+Summary
+SFlow now turns one sentence into checked, reviewed work on its own branch: /sf-task composes the steps, agents write, independent reviewers check, and a person approves the plan and the code. For the next two quarters (calendar Q1 and Q2 2027) we propose four product bets, in this order, and two platform bets that start in Q2 and run into the second half of 2027.
+Bet
+Why now
+Outcome by end of Q2 2027
+Rough size
+1. Guardrails on every Copilot surface
+VS Code 1.147 chats run without SFlow's guard; IntelliJ's Local agent runs no SFlow hooks
+Every surface guarded, and a visible guard-health check
+2–3 weeks
+2. Say what you want, get checked work
+A fix takes 4 person actions in tests; the real run needed 3 extra commands, now removed
+/sf-task is the default way in; one inbox of decisions; 4 places instead of 19
+6–8 weeks
+3. Clean pull requests
+A 5-line fix carried about 3,000 lines of SFlow records on its branch
+Documents in the PR, records off the code branch
+4 weeks, after 4 decisions
+4. The organisation's marketplace
+Install, update and remove of agents and skills shipped this week
+A governed catalog with owners, lifecycle, usage and update channels
+6 weeks
+5. Storage beyond GitHub (platform)
+Teams on other Git hosts, and work without a repository, cannot use SFlow fully
+Git hosts as plug-ins and a second store for SFlow's records, in progress
+About 10 weeks, from Q2
+6. An SFlow kernel for other kinds of work (platform)
+The intent, steps, check, approval and evidence pattern fits more than software
+Kernel split from the software pack; a first non-software pack in pilot
+About a quarter, from late Q2
+Sizes are rough engineering estimates for one developer working with agents, not commitments.
+Where SFlow stands today
+The build on main from 26 November 2026 passed the full test suite. A fix was walked end to end in a real VS Code window on 25 November.
+Area
+What works today
+Measured
+Intent to work
+/sf-task names the kind (fix, feature, change, refactor and five more) and composes the steps. Team rules only add steps. Skills come from the library or trusted marketplaces; a marketplace agent's workflow can be the plan.
+A fix takes 4 person actions in the journey tests: the words, one intake answer, two approvals
+Governed delivery
+Every step is published, reviewed by an independent agent and approved by a person or by SFlow when clean. Records and evidence live in Git.
+Reviewer run, median: 71 s on one model, 126 s on another (66 runs)
+Marketplace
+Trusted Git and index marketplaces; a Marketplace page with install, update and remove through reviewed changes; an All Skills analysis
+Shipped 26 November
+Understanding code
+Ask SFlow answers questions over work, history and specifications; the Code Explainer has Explore, Map and My change views
+—
+Cost
+Copilot AI credits per Story, including sub-agents and compaction
+Credits had been undercounted by about 26%; fixed
+Surfaces
+VS Code extension, Copilot CLI, IntelliJ Copilot (partial)
+See Bet 1
+Bet 1: Guardrails on every Copilot surface
+SFlow's promise rests on its guard: each chat turn is bound to one step, and edits outside that step are stopped. On 25 November we found the guard silently off in VS Code 1.147 chats. The host no longer loads SFlow's Copilot plugin hooks, and the repository's own hook defers to the plugin, so nothing guards the turn. SFlow's command-line checks still hold, so records stay honest, but stray edits in chat are not stopped. IntelliJ's Local agent runs no SFlow hooks either (probe, 23 November).
+What we will deliver:
+1.  SFlow hooks that run in VS Code 1.147 and later (investigation under way).
+2.  IntelliJ's Local agent guarded, or clearly refused with the supported route.
+3.  A guard-health check in VS Code and doctor that says whether the guard is on, with the one fix when it is off.
+4.  After an install, a prompt to restart the host instead of chats running unguarded.
+5.  A real-host smoke test per release on VS Code, Copilot CLI and IntelliJ, so a host change cannot switch the guard off unnoticed again.
+Done when every chat turn in a guarded repository leaves a turn record, on every surface.
+Bet 2: Say what you want, get checked work
+The goal is that a developer types what they want and only answers questions and approves. Today the person's essential work on a fix is 4 actions: the words, one intake answer and two approvals. The real VS Code run also needed 3 extra typed commands. The next build removes them: a task now runs from its start to the intake, and from each approval to the next step, in one chat turn.
+The product around it is still built for experts: 19 places to look (2 sidebar views, Workflow Studio's 11 tabs and 6 footer pages), about 195 commands and 195 chat skills. The redesign, already drawn as a concept, keeps 4 places:
+Place
+What it holds
+Work
+The "what do you want done" box and the tasks in flight, each with its plan
+Needs you
+One inbox: each decision or approval as a card, with SFlow's checks and recommendation
+Rules
+The team's rules ("auth changes add a security review"), which only add steps, in place of workflows for most teams
+Library
+Skills and agents, yours and the marketplaces', with updates and feedback
+Workflow Studio stays for experts under Advanced. We will also finish the task gaps (the refactor's before-and-after check end to end) and measure person actions and time from words to checked change for every task.
+Done when a fix needs no more than 4 person actions in real use, and most Stories start from /sf-task.
+Bet 3: Clean pull requests
+Today SFlow keeps its records on the Story's own branch, so they show up in the pull request. In the 25 November run, a fix that changed 2 files and 10 lines carried about 3,000 lines of SFlow records in its branch: workflow state, telemetry, review packets. Reviewers have to look past them, and teams outside SFlow see noise.
+The design is written and agreed in principle (specification and architecture decision, 23 November), but not built:
+• The Story's documents (intake, plan, test evidence) go in docs/stories/<ID>/, in the pull request and on the main branch, where people read them.
+• Every other record moves to a hidden Git reference per Story: no branch in the list, no CI runs on it.
+• One atomic push moves the code branch and the records together, so nothing gets out of step.
+• New Stories only, switched on by a setting, so Stories already in flight finish as they are.
+It needs a go and four open decisions from the specification, then about 4 weeks.
+Done when a pull request holds the code, its tests and the Story's documents, and nothing else.
+Bet 4: The organisation's marketplace
+Agents, skills and workflows are becoming shared assets, like libraries. SFlow already reads trusted marketplaces at the version a team approved, and shows exact text before anything is added. This week's Marketplace page lists everything with Installed, Update available or Not installed, and installs, updates and removes through a reviewed change. A marketplace agent can also become a task's plan.
+Next, make it the organisation's catalog:
+Capability
+What it adds
+Owners and lifecycle
+Each item has an owning team, and moves through proposed, approved, generally available and deprecated, with who approved each step
+Usage and outcomes
+Which Stories used each skill or agent, the credits it cost and the review findings it produced, so owners see what works
+Feedback to owners
+One click from a Story to an issue on the item, with the evidence attached
+Update channels
+Stable and beta channels, with a preview of which teams and workflows an update touches before it lands
+Safety review
+Imported text checked before first use, and deprecated items flagged wherever they are still used
+Done when most steps use approved, owned marketplace items, and no deprecated item is in use unnoticed.
+Bet 5: Storage beyond GitHub
+Today SFlow keeps everything in Git and works best with GitHub: Story branches, the approved configuration branch, a records ledger, and pull requests and evidence through GitHub's API. Teams on GitLab, Bitbucket or Azure DevOps cannot use all of it, and work that has no code repository cannot use it at all.
+The groundwork is in place:
+• Every module that stores data has a storage class (shared state, local, projection, artifact, source control), and a test fails when a new one has none.
+• Git is started from one boundary module, not from code spread across the product.
+• GitHub-specific calls sit in a handful of modules: pull requests, evidence and the host.
+• Documents already come from SharePoint and OneDrive, S3, Artifactory and Jira attachments.
+• A storage-independent architecture specification exists (October 2026), partly built.
+What we will deliver:
+1.  A storage interface for SFlow's own records (Story state, approvals, evidence, ledger), with Git as the first implementation and a database or object store as the second, for work without a repository.
+2.  Git hosts as plug-ins: GitHub, GitLab, Bitbucket and Azure DevOps for pull requests, checks and identity.
+3.  Work from the local copy first and sync later; today reads refresh from the remote first.
+4.  Move a team's records between stores with their proofs intact.
+It follows clean pull requests (Bet 3), which moves the same records. About 10 weeks, starting in Q2.
+Done when the same Story runs on GitHub and on GitLab, and a workflow without a repository keeps its records elsewhere with the same approvals and evidence.
+Bet 6: An SFlow kernel for other kinds of work
+The heart of SFlow is not about code. Someone says what they want; SFlow composes the steps; an agent does each step; an independent agent checks it; a person approves; the evidence is kept; and team rules only add steps. That pattern fits work beyond software: policy and contract documents, data and analytics requests, operations changes and runbooks, compliance reviews, marketing content.
+The groundwork is in place:
+• SGOS, a governed execution runtime with intents, programs, processes, policies and simulation, already runs as an opt-in part of SFlow.
+• Task composition (kinds, steps by intent, rules that only add) is general, and document tasks already run with no code.
+• Singularity Field, a separate vendor-neutral agent harness, is specified and partly built.
+What we will deliver:
+1.  Split the kernel (steps, approvals, evidence, policy, records, the turn guard) from the software pack (code, tests, branches, pull requests), behind a stable interface.
+2.  Software delivery as the first pack, unchanged for today's users; one or two new packs piloted, for example document review and operations change.
+3.  Hosts beyond Copilot: the kernel driven by any agent that speaks the Agent Client Protocol, an API and a web page, not only an editor's chat.
+4.  Storage from Bet 5, so a pack without a repository keeps its records elsewhere.
+About one quarter for the split and a first pilot pack, starting late in Q2 and running into the second half of 2027.
+Done when a team outside software runs a real workflow end to end on the kernel, with the same approvals and evidence.
+Supporting tracks
+These run alongside the four bets, in smaller steps.
+Track
+Next steps
+Understanding code
+Ask SFlow: shared conversations and turning an answer into a task, adopted by more teams. Code Explainer: call hierarchy for JavaScript, larger samples.
+Cost and speed
+Credits per Story and per step in one view. Agent output files are about 29% of credits, so trimming them is the first saving. Reviewer runs: fewer re-reads and check loops.
+Reliability at the office
+Windows installs and one-click upgrades without surprises. A missing skill no longer blocks unrelated work (fixed 26 November). Feedback from pilot teams weekly.
+Scale
+Multi-repository work (Epics and initiatives) and Jira intake, hardened as more teams join.
+Sequence
+Guardrails come first because every other bet assumes the guard is on. Clean pull requests start once their decisions are made, and the marketplace work builds on the page shipped this week. Storage beyond GitHub starts after clean pull requests, since both move SFlow's records; the kernel split starts last, once the product bets are stable.
+Decisions, risks and measures
+Decisions we need from leadership:
+1.  Agree the four product bets and their order, guardrails first.
+2.  A go for clean pull requests, and a decision-maker for its four open questions.
+3.  Who owns the organisation's marketplace: the owning team and who approves an item for general availability.
+4.  How far IntelliJ is supported, beside VS Code and the Copilot CLI.
+5.  Two or three pilot teams that start their work with /sf-task.
+6.  Which Git hosts come after GitHub, and whether records outside Git go to a database or an object store.
+7.  Which team outside software pilots the kernel, and whether the kernel is offered as its own product.
+Risk
+What we do about it
+A Copilot host change switches SFlow off unnoticed, as VS Code 1.147 did
+Real-host smoke test every release; guard-health check visible to the developer
+Model cost grows with adoption
+Credits per Story tracked; trimming agent output first
+Too many steps for small work drives people around SFlow
+Measure person actions per task; rules only add steps where the team asks
+Office machines differ from development machines
+Weekly pilot feedback; Windows install path tested before each release
+Platform work slows the product bets
+Start the storage and kernel work only after guardrails and clean pull requests land; Git stays the default store and software the default pack
+Measure
+Today
+Target by end of Q2 2027 (proposed)
+Chat turns guarded in a guarded repository
+None observed in VS Code 1.147
+All, on every surface
+Person actions for a fix
+4 in tests; 7 in the first real run
+4 in real use
+SFlow record lines in a pull request
+About 3,000 for a 10-line fix
+None
+Stories started from /sf-task
+New this week
+Most Stories in pilot teams
+Steps using approved marketplace items
+Not yet measured
+Measured and rising
