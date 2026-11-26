@@ -1,0 +1,3 @@
+A Conversational UI Framework
+
+Customers ask for what they need in plain language and get a response they can use, whether that’s a chart to explore, a form to complete, or a next step to take. sfield uses chat history to understand the request and runs the relevant tools. Treatment Selector applies each domain’s rules to current customer data and recommends content, actions, or workflows. Each domain can reuse its own UI components, and recommendations reflect what the customer has already done across channels.
