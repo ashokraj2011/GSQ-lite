@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Singularity Flow — Executive &amp; Architect Briefing</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #15803d;
+      --accent-soft: #dcfce7;
+      --accent-ink: #14532d;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 1020px;
+      margin: 28px auto 56px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    header.hero {
+      padding: 36px 44px 30px;
+      background: linear-gradient(135deg, #0f172a 0%, #132a1e 55%, #14532d 100%);
+      color: #f8fafc;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #86efac;
+      margin-bottom: 10px;
+    }
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+    }
+    header.hero p.lead {
+      margin: 0;
+      max-width: 780px;
+      color: #cbd5e1;
+      font-size: 15.5px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .hero-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ecfdf5;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    main { padding: 34px 44px 42px; }
+    section { margin-bottom: 36px; }
+    section:last-child { margin-bottom: 0; }
+    .part-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+    }
+    .part-num {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .part-banner h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.02em;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 16.5px;
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: #1e293b; }
+    .muted { color: var(--muted); }
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: #0f172a;
+    }
+    .callout {
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--accent);
+      background: #f0fdf4;
+      margin: 16px 0 20px;
+    }
+    .callout strong { color: var(--accent-ink); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 20px;
+    }
+    .card {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .card .tag {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .tag-green { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .card h4 { margin: 0 0 6px; font-size: 14.5px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 13.5px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      border-bottom: 1px solid var(--line);
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: #1e293b;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 20px;
+      counter-reset: step;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .step-no {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .step h4 { margin: 0 0 3px; font-size: 14.5px; }
+    .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    figure.diagram {
+      margin: 18px 0 22px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    figure.diagram svg { display: block; width: 100%; height: auto; }
+    figure.diagram figcaption {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .summary-box {
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .summary-box h3 { margin: 0 0 10px; color: #86efac; }
+    .summary-box ul { margin: 0; padding-left: 20px; }
+    .summary-box li { margin-bottom: 6px; color: #e2e8f0; font-size: 14px; }
+    .summary-box li strong { color: #ffffff; }
+    @media (max-width: 780px) {
+      header.hero, main { padding: 24px 20px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; font-size: 12.5px; }
+      .page { margin: 0; border: 0; box-shadow: none; max-width: none; }
+      section, figure, .card, .step { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="hero">
+      <div class="eyebrow">Executive &amp; Architect Briefing · PDLC Initiative</div>
+      <h1>Singularity Flow: Traceability Engineering &amp; Approved Agent Orchestration</h1>
+      <p class="lead">
+        How Singularity Flow orchestrates approved Marketplace agents across the Product Development Lifecycle (PDLC),
+        emits privacy-safe metrics and events for leadership, proves code quality automatically, and builds a durable
+        Git-native Capability Knowledge Graph.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Traceability Engineering</span>
+        <span class="hero-pill">Approved Marketplace Agents</span>
+        <span class="hero-pill">PDLC Metrics &amp; Events</span>
+        <span class="hero-pill">Local-First Node.js Engine</span>
+        <span class="hero-pill">Zero Embedded MCP</span>
+        <span class="hero-pill">Enterprise DLP &amp; Quarantine</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- PART 1 -->
+      <section>
+        <div class="part-banner">
+          <span class="part-num">Part 1</span>
+          <h2>The What &amp; Why</h2>
+        </div>
+
+        <h3>Why Now: From Siloed AI Chats to Traceability Engineering</h3>
+        <p>
+          Ad-hoc Copilot chat boosts individual coding speed, but breaks down at enterprise scale across three compounding realities:
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag tag-amber">1 · Siloed Knowledge</span>
+            <h4>Chat Work Cannot Be Shared</h4>
+            <p>
+              Copilot-based work stays trapped inside individual, ephemeral chat windows. Clarifications, architectural trade-offs,
+              and lessons learned cannot be handed off cleanly across teammates and disappear when the session closes.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag tag-blue">2 · No Repeatability</span>
+            <h4>No Standardized Agents or Skills</h4>
+            <p>
+              Every developer prompts from scratch. Teams have no consistent way to orchestrate approved agents and skills
+              from a trusted Marketplace, share repeatable PDLC patterns, or emit uniform delivery metrics and events.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green">3 · Downstream Bottlenecks</span>
+            <h4>Scale Exposes Traceability &amp; Test Gaps</h4>
+            <p>
+              As AI generates code 5–10× faster, writing code stops being the constraint. Reviewing large diffs, checking
+              cross-repo impact, validating real test cases, and proving requirement-to-code traceability become the real bottlenecks.
+            </p>
+          </div>
+        </div>
+        <p>
+          Just as frequent deployments created <strong>DevOps</strong> and distributed microservices created
+          <strong>Observability Engineering</strong>, scaling AI across the PDLC is driving the rise of
+          <strong>Traceability Engineering</strong> — turning isolated AI chats into shared, repeatable,
+          Marketplace-orchestrated workflows where every requirement, code change, test case, bug stress-test, and
+          production incident is deterministically linked in Git.
+        </p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 900 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traceability Engineering continuous chain in Git">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+              </marker>
+            </defs>
+            <rect x="8" y="8" width="884" height="169" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="26" y="34" font-family="-apple-system,system-ui,sans-serif" font-size="11" font-weight="700" fill="#475569" letter-spacing="1">CONTINUOUS GIT-NATIVE TRACEABILITY ENGINEERING CHAIN</text>
+            <!-- Nodes -->
+            <g font-family="-apple-system,system-ui,sans-serif">
+              <rect x="24" y="54" width="128" height="72" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5" />
+              <text x="88" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">1. Intent &amp; Specs</text>
+              <text x="88" y="102" text-anchor="middle" font-size="10.5" fill="#475569">Requirements &amp;</text>
+              <text x="88" y="116" text-anchor="middle" font-size="10.5" fill="#475569">acceptance criteria</text>
+
+              <line x1="152" y1="90" x2="174" y2="90" stroke="#15803d" stroke-width="1.8" marker-end="url(#arr)" />
+
+              <rect x="178" y="54" width="128" height="72" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+              <text x="242" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">2. Approved Agents</text>
+              <text x="242" y="102" text-anchor="middle" font-size="10.5" fill="#475569">Pinned Marketplace</text>
+              <text x="242" y="116" text-anchor="middle" font-size="10.5" fill="#475569">PDLC workflows</text>
+
+              <line x1="306" y1="90" x2="328" y2="90" stroke="#15803d" stroke-width="1.8" marker-end="url(#arr)" />
+
+              <rect x="332" y="54" width="128" height="72" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+              <text x="396" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3. Code &amp; Impact</text>
+              <text x="396" y="102" text-anchor="middle" font-size="10.5" fill="#475569">Clause-linked code</text>
+              <text x="396" y="116" text-anchor="middle" font-size="10.5" fill="#475569">&amp; cross-repo radius</text>
+
+              <line x1="460" y1="90" x2="482" y2="90" stroke="#15803d" stroke-width="1.8" marker-end="url(#arr)" />
+
+              <rect x="486" y="54" width="128" height="72" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+              <text x="550" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">4. Bug Stress-Test</text>
+              <text x="550" y="102" text-anchor="middle" font-size="10.5" fill="#475569">Caught vs. uncaught</text>
+              <text x="550" y="116" text-anchor="middle" font-size="10.5" fill="#475569">&amp; quality scorecard</text>
+
+              <line x1="614" y1="90" x2="636" y2="90" stroke="#15803d" stroke-width="1.8" marker-end="url(#arr)" />
+
+              <rect x="640" y="54" width="112" height="72" rx="9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" />
+              <text x="696" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">5. Metrics</text>
+              <text x="696" y="102" text-anchor="middle" font-size="10.5" fill="#475569">PDLC events,</text>
+              <text x="696" y="116" text-anchor="middle" font-size="10.5" fill="#475569">zero code/PII</text>
+
+              <line x1="752" y1="90" x2="770" y2="90" stroke="#15803d" stroke-width="1.8" marker-end="url(#arr)" />
+
+              <rect x="774" y="54" width="104" height="72" rx="9" fill="#0f172a" stroke="#0f172a" stroke-width="1.5" />
+              <text x="826" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#86efac">6. Git Graph</text>
+              <text x="826" y="99" text-anchor="middle" font-size="10" fill="#e2e8f0">Audit trail &amp;</text>
+              <text x="826" y="113" text-anchor="middle" font-size="10" fill="#e2e8f0">agent memory</text>
+
+              <rect x="24" y="140" width="854" height="24" rx="6" fill="#f1f5f9" />
+              <text x="451" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">
+                Every stage records What, Why, and Where in Git — replacing manual compliance spreadsheets and preparing codebases for safe future autonomous agents.
+              </text>
+            </g>
+          </svg>
+          <figcaption>Figure 1 — Singularity Flow operationalizes Traceability Engineering across the entire PDLC.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>PDLC Initiative Fit:</strong> We needed a platform that can <strong>orchestrate approved agents from a trusted Marketplace</strong>
+          across our PDLC stages, <strong>emit structured lifecycle metrics and events</strong> for leadership visibility, and
+          <strong>verify AI-assisted code deterministically</strong> — without vendor LLM lock-in or leaking code and secrets.
+        </div>
+
+        <h3>Core Capabilities</h3>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag tag-blue">PDLC Orchestration</span>
+            <h4>Approved Marketplace Agents</h4>
+            <p>Discover, preview, trust-scan, version-pin, and orchestrate vetted specialist agents (QA, Security, Architecture, Delivery) with full safeguards or lightweight <em>Install as-is</em> wrappers.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-purple">Leadership Visibility</span>
+            <h4>PDLC Metrics &amp; Events</h4>
+            <p>Emits structured stage duration, rework, gate pass rates, agent adoption, stress-test scores, and AI credit/token metrics — with zero code, prompt text, or PII ever captured.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green">Traceability Engineering</span>
+            <h4>Git Knowledge Graph</h4>
+            <p>Commits specs, decisions, proof scorecards, and Lessons in Git, building a single-repo and cross-repo Capability Knowledge Graph for human teams and future autonomous agents.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-amber">Automated Proof</span>
+            <h4>Bug Stress-Testing</h4>
+            <p>Injects realistic bugs into only changed lines, runs tests + blind checks, and reports caught vs. uncaught gaps and new test cases added — restoring exact files automatically.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green">Comprehension</span>
+            <h4>Code &amp; Change Explainers</h4>
+            <p>Full-codebase architecture, flows, and Requirement → Code → Test trace matrices in VS Code and Browser UI, plus visual before/after UI diffs and compressed PR reviews.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-blue">Day-1 Adoption</span>
+            <h4>Simple Mode + Security</h4>
+            <p>Zero-setup Day-1 Simple Mode delivers immediate value in 2 minutes on any repo, backed by configurable Enterprise DLP and indirect prompt-injection quarantine.</p>
+          </div>
+        </div>
+
+        <h3>End-to-End Developer Walkthrough</h3>
+        <p class="muted">Example Story: <em>"Add rate-limiting and audit logging to the Checkout API."</em></p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-no">1</div>
+            <div>
+              <h4>Understand the Codebase &amp; Cross-Repo Impact (2 min)</h4>
+              <p>Open <strong>Code Explainer</strong> to view Checkout's layers, flows, and existing Requirement → Code → Test links; run <code>sflow knowledge graph --impact checkout-api</code> to spot downstream consuming repos before editing.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-no">2</div>
+            <div>
+              <h4>Orchestrate Approved Marketplace Agents</h4>
+              <p>Start a Story or Task. SFlow loads the approved PDLC workflow and pinned Marketplace agents (Architecture, Implementation, QA). External Jira/Confluence inputs pass through DLP and Prompt Quarantine automatically.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-no">3</div>
+            <div>
+              <h4>Code with Live Guardrails &amp; Privacy-Safe Telemetry</h4>
+              <p>Developers work naturally with their AI coding assistant. Secrets stay local, past Story Lessons for those files are recalled automatically, changed functions map to requirement clauses, and stage/usage events emit cleanly.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-no">4</div>
+            <div>
+              <h4>Run Automated QA &amp; Bug Stress-Testing</h4>
+              <p>SFlow runs the test suite and <strong>Bug Stress-Test</strong> on changed lines. Any untested boundary condition is flagged with a suggested test; re-running confirms the gap moved from <em>Uncaught → Now caught</em>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-no">5</div>
+            <div>
+              <h4>Compressed PR Review &amp; Permanent Git Memory</h4>
+              <p>Reviewers open <strong>Change Explainer</strong> to scan the gaps-first Requirement → Code → Test Matrix and Quality Scorecard. On merge, PDLC metrics report delivery health while the full What/Why/Where stays permanently in Git.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 2 -->
+      <section>
+        <div class="part-banner">
+          <span class="part-num">Part 2</span>
+          <h2>Architecture</h2>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 900 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Singularity Flow hybrid local-first and server-verifiable architecture">
+            <rect x="8" y="8" width="884" height="269" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+            <!-- Left: Developer Workstation -->
+            <rect x="24" y="26" width="520" height="234" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3" />
+            <text x="40" y="48" font-family="-apple-system,system-ui,sans-serif" font-size="11" font-weight="700" fill="#334155" letter-spacing="0.8">DEVELOPER MACHINE (LOCAL-FIRST · ZERO CODE UPLOADED TO ORCHESTRATOR)</text>
+
+            <!-- Presentation Layer -->
+            <rect x="40" y="62" width="230" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+            <text x="155" y="84" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">VS Code Extension</text>
+            <text x="155" y="103" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10.5" fill="#64748b">Closed webviews · Simple/Full nav</text>
+
+            <rect x="290" y="62" width="238" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+            <text x="409" y="84" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Loopback Browser UI (127.0.0.1)</text>
+            <text x="409" y="103" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10.5" fill="#64748b">Works with IntelliJ, Cursor, Vim, any IDE</text>
+
+            <!-- Core Node Engine -->
+            <rect x="40" y="136" width="488" height="108" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6" />
+            <text x="56" y="158" font-family="-apple-system,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#14532d">Deterministic Node.js CLI Engine (Pure ESM · Zero Python · Zero Embedded MCP)</text>
+            <rect x="56" y="170" width="144" height="58" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+            <text x="128" y="191" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="11" font-weight="700" fill="#0f172a">PDLC &amp; Marketplace</text>
+            <text x="128" y="208" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10" fill="#475569">Pinned agents, skills,</text>
+            <text x="128" y="221" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10" fill="#475569">hooks &amp; workflow gates</text>
+
+            <rect x="212" y="170" width="144" height="58" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+            <text x="284" y="191" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="11" font-weight="700" fill="#0f172a">Verification &amp; AST</text>
+            <text x="284" y="208" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10" fill="#475569">Code/Change Explainers,</text>
+            <text x="284" y="221" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10" fill="#475569">Bug Stress-Test &amp; Trace</text>
+
+            <rect x="368" y="170" width="144" height="58" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+            <text x="440" y="191" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="11" font-weight="700" fill="#0f172a">Security &amp; DLP</text>
+            <text x="440" y="208" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10" fill="#475569">Local secrets, PII DLP,</text>
+            <text x="440" y="221" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="10" fill="#475569">Prompt Quarantine</text>
+
+            <!-- Right: Enterprise / Server-Side Plane -->
+            <rect x="572" y="26" width="302" height="68" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" />
+            <text x="588" y="48" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Git &amp; Approved Marketplace Repos</text>
+            <text x="588" y="66" font-family="-apple-system,system-ui,sans-serif" font-size="10.5" fill="#475569">Specs, Proof Certificates, Lessons, Capability</text>
+            <text x="588" y="81" font-family="-apple-system,system-ui,sans-serif" font-size="10.5" fill="#475569">Knowledge Graph &amp; pinned agent versions</text>
+
+            <rect x="572" y="108" width="302" height="68" rx="9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4" />
+            <text x="588" y="130" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#4c1d95">PDLC Metrics &amp; Event Pipeline</text>
+            <text x="588" y="148" font-family="-apple-system,system-ui,sans-serif" font-size="10.5" fill="#475569">Cycle times, stress-test grades, agent adoption,</text>
+            <text x="588" y="163" font-family="-apple-system,system-ui,sans-serif" font-size="10.5" fill="#475569">AI credit telemetry (0 code / 0 prompt text / 0 PII)</text>
+
+            <rect x="572" y="190" width="302" height="70" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
+            <text x="588" y="212" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#78350f">Server-Side CI &amp; Sandboxed Workers</text>
+            <text x="588" y="230" font-family="-apple-system,system-ui,sans-serif" font-size="10.5" fill="#475569">Zero-bypass PR proof verification + air-gapped</text>
+            <text x="588" y="245" font-family="-apple-system,system-ui,sans-serif" font-size="10.5" fill="#475569">Docker workers with async human resume tokens</text>
+
+            <!-- Connectors -->
+            <line x1="544" y1="60" x2="570" y2="60" stroke="#1d4ed8" stroke-width="1.8" />
+            <line x1="544" y1="142" x2="570" y2="142" stroke="#6d28d9" stroke-width="1.8" />
+            <line x1="544" y1="224" x2="570" y2="224" stroke="#b45309" stroke-width="1.8" />
+          </svg>
+          <figcaption>Figure 2 — Hybrid architecture: local-first deterministic engine, Git state, privacy-safe telemetry, and server-side CI/worker isolation.</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Architecture Area</th>
+              <th>Design Decision &amp; Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Role of the Node.js Runtime</strong></td>
+              <td>
+                Runs SFlow's pure-ESM deterministic CLI, Git/AST analyzers, Marketplace verifier, DLP scanners, event emitter, and loopback Browser UI.
+                <strong>No LLM hosting, no Python runtime</strong> — one portable runtime across macOS, Linux, Windows, VS Code, and slim CI containers (<code>node:22-slim</code>).
+                UI layers are strictly read-safe views over CLI engine outputs.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. Local vs. Server-Side Orchestration</strong></td>
+              <td>
+                <strong>Local-first for speed &amp; privacy:</strong> interactive orchestration, comprehension, and DLP redaction run locally in milliseconds without uploading code or <code>.env</code> secrets to a central proxy.<br />
+                <strong>Git for durable state:</strong> Specs, Proof Certificates, Lessons, and pinned Marketplace versions inherit existing enterprise Git permissions and audit logs.<br />
+                <strong>Server-side for zero-bypass &amp; autonomy:</strong> CI independently verifies proof bundles on PRs, and <code>sflow auto worker</code> runs unattended work inside locked-down Docker containers (<code>--read-only</code>, <code>--cap-drop=ALL</code>, <code>--network none</code>, hard time/turn/token caps) with token-gated human pause/resume.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3. Intersection with MCP</strong></td>
+              <td>
+                <strong>No embedded MCP server for SFlow's core engine</strong> (enforced as a build check): avoids massive tool-schema token bloat, removes local RPC attack surfaces, and guarantees deterministic CLI execution + exit codes.<br />
+                <strong>Clean interoperability with external enterprise MCP servers:</strong> approved external tools (Figma, Jira, Confluence, internal services) can be configured and attested via SFlow — and every external response passes through DLP redaction and Prompt Quarantine as untrusted data.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>4. Security &amp; Controls</strong></td>
+              <td>
+                <strong>Marketplace supply chain:</strong> deterministic text scans, exact commit pinning, review diffs, and lifecycle states.<br />
+                <strong>Zero secrets/PII leakage:</strong> local-only secret bindings, fail-closed pre-commit scanning, configurable Enterprise DLP (Luhn cards, SSN, custom org rules) emitting <code>sensitiveBytesSent: 0</code> receipts; telemetry strictly excludes source code and prompt prose.<br />
+                <strong>Prompt-injection quarantine:</strong> strips hidden Unicode/bidi smuggling chars, detects instruction overrides/tag spoofing, and isolates external text inside <code>&lt;untrusted-data trust="none"&gt;</code>.<br />
+                <strong>Closed action surfaces:</strong> AI agents cannot self-approve; UI views use closed, hash-bound message vocabularies.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>5. Developer Environment Support</strong></td>
+              <td>
+                <strong>OS:</strong> macOS, Linux, Windows.<br />
+                <strong>IDEs:</strong> Native VS Code extension (with Full + Day-1 Simple modes &amp; live search) + standalone loopback <strong>Browser UI</strong> (<code>sflow ui open</code>) serving IntelliJ IDEA, PyCharm, Cursor, Vim, and terminal workflows with zero UI duplication.<br />
+                <strong>AI Assistants &amp; Languages:</strong> Native CLI + hook + skill model works with GitHub Copilot today and extends cleanly to other AI coding CLIs, IDE agents, or enterprise-hosted models; polyglot support across JS/TS, Java/Kotlin, Python, Go, C#, Swift, React, Angular, Playwright, Vitest, Jest, JUnit, and pytest.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="summary-box">
+          <h3>Executive Takeaway</h3>
+          <ul>
+            <li><strong>Strategic alignment:</strong> Operationalizes <strong>Traceability Engineering</strong> for our <strong>PDLC initiative</strong> — orchestrating approved Marketplace agents, emitting privacy-safe metrics/events, and turning Git into a verified Capability Knowledge Graph.</li>
+            <li><strong>Pragmatic architecture:</strong> Local-first pure Node.js engine, Git as immutable state, zero embedded MCP risk, hardened DLP/quarantine and Docker worker sandboxing, and universal reach across IDEs and operating systems.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </article>
+</body>
+</html>
